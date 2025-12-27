@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Download QR Code
+{% endblock %}
+
+{% block content %}
+
+<div class="max-w-xl mx-auto mt-10 bg-white border border-gray-300 p-8 rounded-xl shadow-sm text-center space-y-4">
+
+    <!-- Restaurant Name -->
+    <h1 class="text-2xl font-semibold text-gray-800">
+        {{ res_name }}
+    </h1>
+
+    <!-- QR Code Image -->
+    <div class="flex justify-center">
+        <img 
+            src="{{ qr_url }}" 
+            alt="QR Code"
+            class="w-56 h-56 object-contain"
+        >
+    </div>
+
+    <!-- Download Button -->
+    <a 
+        href="{{ qr_url }}" 
+        download="{{ filename }}"
+        class="inline-block bg-blue-600  text-white px-6 py-2 rounded-lg hover:bg-green-700 transition"
+    >
+        Download QR Code
+    </a>
+
+    <!-- Footer Text -->
+    <p class="text-sm text-gray-500">
+        Thank you for using QR Code Generator Tool
+    </p>
+
+</div>
+
+{% endblock %}
